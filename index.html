@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#FFF7EA">
+<title>神戶・奈良・大阪｜媽媽一打二 6 天親子放電之旅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#FFF7EA; --paper-2:#FFEFD9; --ink:#332A45;
+  --coral:#FF6F5E; --coral-deep:#E8503F; --sky:#3AA8DC; --sky-deep:#1F7FAE;
+  --sun:#FFC93C; --mint:#4FBE96; --lilac:#8E7CC3; --card:#FFFFFF; --line:#EADFC8;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,.display{font-family:'Baloo 2','Noto Sans TC',sans-serif;}
+a{color:inherit;}
+
+.hero{
+  position:relative;overflow:hidden;padding:64px 20px 70px;text-align:center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,201,60,.35), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(58,168,220,.30), transparent 45%),
+    radial-gradient(circle at 75% 80%, rgba(255,111,94,.25), transparent 40%);
+}
+.stamp{display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;background:var(--card);border:2px solid var(--ink);padding:6px 16px;border-radius:999px;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink);margin-bottom:22px;}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;margin:0 0 14px;color:var(--coral-deep);text-shadow:3px 3px 0 rgba(255,201,60,.6);}
+.hero p.sub{font-size:clamp(15px,2vw,19px);font-weight:500;max-width:640px;margin:0 auto 30px;color:#5c5170;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.badge{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:12px 18px;min-width:110px;box-shadow:4px 4px 0 var(--ink);font-size:13px;}
+.badge b{display:block;font-family:'Baloo 2';font-size:20px;color:var(--coral-deep);}
+
+section{max-width:1080px;margin:0 auto;padding:60px 20px;}
+.section-head{text-align:center;margin-bottom:36px;}
+.eyebrow{font-family:'Baloo 2';font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--sky-deep);text-transform:uppercase;}
+.section-head h2{font-size:clamp(26px,4vw,38px);margin:6px 0 8px;color:var(--ink);}
+.section-head p{color:#6b6280;max-width:560px;margin:0 auto;font-size:15px;}
+
+.day-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+@media(max-width:800px){.day-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.day-grid{grid-template-columns:1fr;}}
+
+.day-card{
+  position:relative;display:block;text-decoration:none;color:var(--ink);
+  background:var(--card);border:2px solid var(--ink);border-radius:22px;
+  padding:26px 20px 22px;box-shadow:5px 5px 0 var(--ink);
+  transition:transform .18s, box-shadow .18s;
+  overflow:hidden;
+}
+.day-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);}
+.day-card .ribbon{
+  position:absolute;top:14px;right:-30px;transform:rotate(35deg);
+  background:var(--accent-color);color:#fff;font-family:'Baloo 2';font-weight:700;
+  font-size:11.5px;padding:4px 34px;box-shadow:0 2px 4px rgba(0,0,0,.15);
+}
+.day-card .icon-badge{
+  width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:28px;background:var(--accent-soft);border:2px solid var(--ink);margin-bottom:14px;
+}
+.day-card .day-num{font-family:'Baloo 2';font-weight:800;font-size:15px;color:var(--accent-color);letter-spacing:.04em;}
+.day-card h3{margin:4px 0 8px;font-size:18px;line-height:1.4;}
+.day-card .route{font-size:12.5px;color:#8a7fa0;margin-bottom:14px;}
+.day-card .enter{font-size:12.5px;font-weight:700;color:var(--coral-deep);display:flex;align-items:center;gap:4px;}
+.day-card .enter .arrow{transition:transform .18s;}
+.day-card:hover .enter .arrow{transform:translateX(4px);}
+
+.jump-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:30px;}
+.jump-links a{font-size:12.5px;font-weight:700;text-decoration:none;color:var(--ink);border:2px solid var(--line);padding:6px 14px;border-radius:999px;}
+.jump-links a:hover{border-color:var(--coral);color:var(--coral-deep);}
+
+/* ---- reused sections (stay/transport/map/booking/checklist) ---- */
+.hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+.hotel-card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:22px;box-shadow:5px 5px 0 var(--ink);position:relative;}
+.hotel-card .city-flag{position:absolute;top:-14px;right:18px;background:var(--mint);color:#fff;font-weight:700;font-size:12px;padding:5px 14px;border-radius:999px;border:2px solid var(--ink);}
+.hotel-card h4{margin:6px 0 4px;font-size:18px;}
+.hotel-card .stay-day{color:#8a7fa0;font-size:13px;margin-bottom:14px;}
+.booked-tag{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:#fff;font-family:'Baloo 2';font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:999px;margin-bottom:12px;}
+.hotel-info{margin-top:14px;font-size:13.5px;background:var(--paper-2);border-radius:12px;padding:12px 14px;}
+.hotel-info div{display:flex;gap:8px;padding:4px 0;align-items:flex-start;}
+.hotel-info a{color:var(--coral-deep);font-weight:700;text-decoration:none;}
+.note-box{margin-top:14px;font-size:12.5px;color:#8a7fa0;background:var(--paper-2);padding:8px 12px;border-radius:10px;}
+
+.transport-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:30px;}
+.transport-card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;}
+.transport-card .icon{font-size:26px;}
+.transport-card h4{margin:8px 0 4px;font-size:15.5px;}
+.transport-card p{margin:0;font-size:13px;color:#6b6280;}
+
+table.shuttle{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;border:2px solid var(--ink);}
+table.shuttle thead th{background:var(--sky);color:#fff;font-family:'Baloo 2';font-size:13px;padding:12px 10px;text-align:left;}
+table.shuttle td{padding:11px 10px;font-size:13.5px;border-bottom:1px solid var(--line);}
+table.shuttle tr:last-child td{border-bottom:none;}
+table.shuttle tr:nth-child(even){background:#FFFBF2;}
+
+.map-wrap{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--ink);}
+.map-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;justify-content:center;}
+.map-legend span{font-size:12.5px;display:flex;align-items:center;gap:6px;}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid var(--ink);}
+
+.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+.link-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:20px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s;}
+.link-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.link-card .emoji{font-size:26px;}
+.link-card h4{margin:8px 0 4px;font-size:15.5px;}
+.link-card p{margin:0;font-size:12.5px;color:#8a7fa0;}
+.link-card .go{margin-top:10px;font-size:12px;font-weight:700;color:var(--coral-deep);}
+
+.checklist-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.check-group{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;}
+.check-group h4{margin:0 0 12px;font-size:15px;color:var(--coral-deep);display:flex;align-items:center;gap:8px;}
+.check-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;}
+.check-item:last-child{border-bottom:none;}
+.check-item input{width:18px;height:18px;accent-color:var(--coral);cursor:pointer;flex-shrink:0;}
+.check-item.checked label{text-decoration:line-through;color:#b2a9c0;}
+.progress-wrap{margin:20px 0 6px;background:var(--paper-2);border-radius:999px;height:14px;overflow:hidden;border:2px solid var(--ink);}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));width:0%;transition:width .3s;}
+.progress-label{text-align:center;font-size:13px;font-weight:700;color:var(--coral-deep);margin-bottom:20px;}
+
+footer{text-align:center;padding:40px 20px calc(60px + env(safe-area-inset-bottom));font-size:12.5px;color:#a89dbb;}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,247,234,.92);backdrop-filter:blur(6px);border-bottom:2px dashed var(--line);padding-top:env(safe-area-inset-top);}
+.topbar-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.brand{font-weight:800;font-size:18px;color:var(--coral-deep);}
+.topnav{display:flex;gap:6px;flex-wrap:wrap;}
+.topnav a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:999px;color:var(--ink);border:2px solid transparent;}
+.topnav a:hover{border-color:var(--coral);color:var(--coral-deep);}
+
+@media(max-width:600px){section{padding:44px 16px;} .hero{padding:44px 16px 56px;}}
+
+/* ---- mobile hardening ---- */
+img,svg{max-width:100%;height:auto;}
+.table-scroll{width:100%;-webkit-overflow-scrolling:touch;}
+@media(max-width:640px){
+  table.shuttle thead{display:none;}
+  table.shuttle, table.shuttle tbody, table.shuttle tr, table.shuttle td{display:block;width:100%;}
+  table.shuttle{border-collapse:separate;}
+  table.shuttle tr{border:2px solid var(--ink);border-radius:14px;margin-bottom:12px;padding:10px 12px;background:var(--card);}
+  table.shuttle tr:nth-child(even){background:#FFFBF2;}
+  table.shuttle td{border-bottom:1px dashed var(--line);padding:8px 2px;}
+  table.shuttle td:last-child{border-bottom:none;}
+  table.shuttle td::before{content:attr(data-label);display:block;font-family:'Baloo 2';font-weight:700;font-size:11.5px;color:var(--sky-deep);margin-bottom:2px;}
+}
+@media(max-width:420px){
+  .hero-badges{gap:8px;}
+  .badge{min-width:auto;flex:1 1 42%;padding:10px 12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">🎒 神戶．奈良．大阪親子行</div>
+    <div class="topnav">
+      <a href="#itinerary">行程時間軸</a>
+      <a href="#stay">住宿</a>
+      <a href="#transport">交通</a>
+      <a href="#map">地圖</a>
+      <a href="#booking">訂票</a>
+      <a href="#checklist">清單</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="stamp">✈ BR182 高雄→關西・BR147 關西→高雄</div>
+  <h1>媽媽一打二<br>關西親子放電 6 天</h1>
+  <p class="sub">神戶餵萌寵、奈良餵小鹿、大阪衝滑梯——一份專為「防崩潰」設計的親子懶人包，行程、住宿、交通、清單全部打包好。</p>
+  <div class="hero-badges">
+    <div class="badge"><b>6 天 5 夜</b>高雄 ⇄ 關西</div>
+    <div class="badge"><b>1 大 2 小</b>12 歲男孩・7 歲女孩</div>
+    <div class="badge"><b>2 城市</b>神戶・奈良・大阪</div>
+    <div class="badge"><b>2 間飯店</b>免拖大行李移動</div>
+  </div>
+</section>
+
+<!-- ================= ITINERARY OVERVIEW ================= -->
+<section id="itinerary">
+  <div class="section-head">
+    <div class="eyebrow">Day by Day</div>
+    <h2>六天行程目錄</h2>
+    <p>點選卡片進入當天的詳細時間軸，每頁都有專屬的「探險任務」讓孩子邊玩邊打勾！</p>
+  </div>
+  <div class="day-grid">
+    <a class="day-card" href="day1.html" style="--accent-color:var(--coral);--accent-soft:#FFE3DF;">
+      <span class="ribbon" style="background:var(--coral);">DAY 1</span>
+      <div class="icon-badge">🗼</div>
+      <div class="day-num">DAY 01</div>
+      <h3>高雄 ➡️ 關西機場 ➡️ 神戶放鬆夜</h3>
+      <div class="route">高雄小港 → 關西機場 → 神戶三宮</div>
+      <div class="enter">查看詳細行程 <span class="arrow">→</span></div>
+    </a>
+    <a class="day-card" href="day2.html" style="--accent-color:var(--sky);--accent-soft:#DCF1FB;">
+      <span class="ribbon" style="background:var(--sky);">DAY 2</span>
+      <div class="icon-badge">🐾</div>
+      <div class="day-num">DAY 02</div>
+      <h3>神戶超萌動物互動 ➡️ 高空香草園大休息</h3>
+      <div class="route">神戶動物王國 → 布引香草園 → 北野異人館</div>
+      <div class="enter">查看詳細行程 <span class="arrow">→</span></div>
+    </a>
+    <a class="day-card" href="day3.html" style="--accent-color:var(--mint);--accent-soft:#DEF7EC;">
+      <span class="ribbon" style="background:var(--mint);">DAY 3</span>
+      <div class="icon-badge">🦌</div>
+      <div class="day-num">DAY 03</div>
+      <h3>神戶➡️大阪寄放行李➡️奈良餵鹿闖關➡️新世界串炸之夜</h3>
+      <div class="route">神戶三宮 → 大阪難波（寄放行李）→ 近鐵奈良 → 大阪難波（通天閣・新世界）</div>
+      <div class="enter">查看詳細行程 <span class="arrow">→</span></div>
+    </a>
+    <a class="day-card" href="day4.html" style="--accent-color:var(--sun);--accent-soft:#FFF3D0;">
+      <span class="ribbon" style="background:var(--sun);">DAY 4</span>
+      <div class="icon-badge">🌇</div>
+      <div class="day-num">DAY 04</div>
+      <h3>難波獅子頭➡️四天王寺➡️終極爆買與打包之夜</h3>
+      <div class="route">阿倍野 Q's Mall → 愛電王 → 大國藥妝＋Life超市封箱</div>
+      <div class="enter">查看詳細行程 <span class="arrow">→</span></div>
+    </a>
+    <a class="day-card" href="day5.html" style="--accent-color:var(--lilac);--accent-soft:#EAE5F6;">
+      <span class="ribbon" style="background:var(--lilac);">DAY 5</span>
+      <div class="icon-badge">🐳</div>
+      <div class="day-num">DAY 05</div>
+      <h3>平日悠閒海遊館 ➡️ 吹冷氣海盜船 ➡️ 美式 CityWalk</h3>
+      <div class="route">大阪海遊館 → 聖瑪利亞號 → Universal CityWalk</div>
+      <div class="enter">查看詳細行程 <span class="arrow">→</span></div>
+    </a>
+    <a class="day-card" href="day6.html" style="--accent-color:var(--coral-deep);--accent-soft:#FDE0DC;">
+      <span class="ribbon" style="background:var(--coral-deep);">DAY 6</span>
+      <div class="icon-badge">✈️</div>
+      <div class="day-num">DAY 06</div>
+      <h3>歷史宮殿俯瞰大阪城 ➡️ 地玩最後衝刺 ➡️ 完美返台</h3>
+      <div class="route">大阪歷史博物館 → 難波血拼 → 關西機場</div>
+      <div class="enter">查看詳細行程 <span class="arrow">→</span></div>
+    </a>
+  </div>
+  <div class="jump-links">
+    <a href="packing-guide.html">🧳 附錄｜媽媽專屬行李箱防爆打包秘笈</a>
+  </div>
+</section>
+
+<!-- ================= STAY ================= -->
+<section id="stay">
+  <div class="section-head">
+    <div class="eyebrow">Where to sleep</div>
+    <h2>住宿資訊</h2>
+    <p>已透過 Agoda 訂妥兩間飯店，同行為 1 大＋2 小（12 歲男孩、7 歲女孩），皆位於車站徒步範圍內，行李可透過黑貓宅配直送下一站。</p>
+  </div>
+  <div class="hotel-grid">
+    <div class="hotel-card">
+      <span class="city-flag">神戶</span>
+      <span class="booked-tag">✅ Agoda 已訂房｜雙床房 Twin</span>
+      <h4>大和 Roynet 飯店 神戶三宮</h4>
+      <div class="stay-day">入住｜Day 1 - Day 2　三宮站步行約 5-7 分鐘</div>
+      <div class="hotel-info">
+        <div><span class="ic">📍</span><span>〒650-0001　兵庫縣神戶市中央區御幸通5丁目1-6<br>5-1-6 Goko-dori, Chuo-ku, Kobe, Hyogo 650-0001</span></div>
+        <div><span class="ic">📞</span><a href="tel:+81782914055">+81-78-291-4055</a></div>
+        <div><span class="ic">🛏️</span><span>雙床房（Twin）－ 1 大 2 小同室，如需加床／嬰兒床可入住前致電飯店確認</span></div>
+      </div>
+      <div class="note-box">💡 對面即 Santica 地下街，宵夜、蛋包飯拉麵都方便；入住前建議截圖 Agoda 訂單憑證。</div>
+    </div>
+    <div class="hotel-card">
+      <span class="city-flag">大阪</span>
+      <span class="booked-tag">✅ Agoda 已訂房｜三床房 Triple</span>
+      <h4>Hotel IL Cuore Namba（難波庫爾雷飯店）</h4>
+      <div class="stay-day">入住｜Day 3 - Day 6　南海難波站步行約 2-3 分鐘</div>
+      <div class="hotel-info">
+        <div><span class="ic">📍</span><span>〒556-0011　大阪府大阪市浪速區難波中1-15-15<br>1-15-15 Namba-naka, Naniwa-ku, Osaka 556-0011</span></div>
+        <div><span class="ic">📞</span><a href="tel:+81666471900">+81-6-6647-1900</a></div>
+        <div><span class="ic">🛏️</span><span>三床房（Triple）－ 1 大 2 小剛好一人一床，適合連住 4 晚</span></div>
+      </div>
+      <div class="note-box">💡 鄰近道頓堀、心齋橋與南海電鐵難波站，回程搭 Rapi:t 前可先在飯店領回行李。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRANSPORT ================= -->
+<section id="transport">
+  <div class="section-head">
+    <div class="eyebrow">Getting around</div>
+    <h2>交通攻略</h2>
+    <p>從機場到市區、城市間移動、接駁船／纜車，一次看懂全程交通方式。</p>
+  </div>
+
+  <div class="transport-grid">
+    <div class="transport-card">
+      <div class="icon">✈️</div>
+      <h4>高雄 → 關西機場</h4>
+      <p>長榮 BR182，航程約 3 小時 5 分。落地前先讓孩子吃暈車藥，出關後至 2 樓 JR 綠色窗口購買兒童版實體 ICOCA。</p>
+    </div>
+    <div class="transport-card">
+      <div class="icon">🎫</div>
+      <h4>交通票券</h4>
+      <p>大人用手機 Suica／ICOCA 感應進出站，孩子用實體兒童 ICOCA，近鐵、地下鐵、Port Liner 皆可直接刷卡通行。</p>
+    </div>
+    <div class="transport-card">
+      <div class="icon">🧳</div>
+      <h4>行李接力</h4>
+      <p>Day 2 晚間於神戶飯店櫃檯辦理黑貓宅配，將大行李直寄大阪飯店，隔天輕裝前往奈良，晚上抵達大阪即可取件。</p>
+    </div>
+    <div class="transport-card">
+      <div class="icon">🚆</div>
+      <h4>大阪 → 機場</h4>
+      <p>南海電鐵特急 Rapi:t（對號座），難波直達關西機場約 38 分鐘，車上可飲食，建議提前用 Klook 購買 QR Code 車票。回程搭乘長榮 BR147 返回高雄。</p>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+  <table class="shuttle">
+    <thead>
+      <tr><th>路線</th><th>交通方式</th><th>車程／班次</th><th>備註</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="路線">關西機場 → 神戶三宮</td><td data-label="交通方式">機場利木津巴士（直達）</td><td data-label="車程／班次">約 65 分鐘</td><td data-label="備註">大行李置車底，車上可補眠</td></tr>
+      <tr><td data-label="路線">三宮 → 神戶動物王國</td><td data-label="交通方式">Port Liner 電車</td><td data-label="車程／班次">約 15 分鐘</td><td data-label="備註">坐到「京電腦前站」下車即達</td></tr>
+      <tr><td data-label="路線">新神戶 → 布引香草園</td><td data-label="交通方式">纜車（上山）</td><td data-label="車程／班次">約 10 分鐘</td><td data-label="備註">直接坐到最頂「山頂站」，買來回票</td></tr>
+      <tr><td data-label="路線">風之丘中間站 → 平地</td><td data-label="交通方式">纜車（下山）</td><td data-label="車程／班次">約 5 分鐘</td><td data-label="備註">夏季有夜間營運班次</td></tr>
+      <tr><td data-label="路線">神戶三宮 → 大阪難波</td><td data-label="交通方式">阪神電車（快速急行／急行）</td><td data-label="車程／班次">約 45 分鐘</td><td data-label="備註">Day3 先到大阪飯店寄放大行李，避免拖著行李跑奈良；勿搭特急列車</td></tr>
+      <tr><td data-label="路線">大阪難波 → 近鐵奈良</td><td data-label="交通方式">近鐵線（快速急行／急行）</td><td data-label="車程／班次">約 40 分鐘</td><td data-label="備註">刷 ICOCA／Suica 直接感應進出站，勿搭特急列車</td></tr>
+      <tr><td data-label="路線">近鐵奈良 → 大阪難波</td><td data-label="交通方式">近鐵線</td><td data-label="車程／班次">約 40 分鐘</td><td data-label="備註">傍晚回程，刷交通卡直接感應進出站</td></tr>
+      <tr><td data-label="路線">大阪港 → 環球影城端</td><td data-label="交通方式">聖瑪利亞號 + 船長線接駁渡輪</td><td data-label="車程／班次">合計約 55 分鐘</td><td data-label="備註">幾乎零暈船風險，直達 CityWalk 外圍</td></tr>
+      <tr><td data-label="路線">難波 → 關西機場</td><td data-label="交通方式">南海電鐵特急 Rapi:t</td><td data-label="車程／班次">約 38 分鐘</td><td data-label="備註">建議預留 3 小時黃金到機場時間</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section id="map">
+  <div class="section-head">
+    <div class="eyebrow">Route overview</div>
+    <h2>景點地圖</h2>
+    <p>整趟旅程的移動路線一覽，從神戶港邊到奈良小鹿公園，再到大阪鬧區美食激戰區。</p>
+  </div>
+  <div class="map-wrap">
+    <svg viewBox="0 0 950 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <path d="M130,480 C230,440 270,310 340,270 S480,190 530,160 S660,130 730,120" fill="none" stroke="#EADFC8" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+
+      <!-- Kaohsiung -->
+      <g transform="translate(130,480)">
+        <circle r="20" fill="#8E7CC3" stroke="#332A45" stroke-width="4"/>
+        <text x="0" y="-32" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="22" fill="#332A45">✈️ 高雄</text>
+      </g>
+
+      <!-- Kansai Airport -->
+      <g transform="translate(340,270)">
+        <circle r="23" fill="#3AA8DC" stroke="#332A45" stroke-width="4"/>
+        <text x="0" y="-35" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="22" fill="#332A45">🛬 關西機場</text>
+      </g>
+
+      <!-- Kobe cluster -->
+      <g transform="translate(480,190)">
+        <circle r="26" fill="#FF6F5E" stroke="#332A45" stroke-width="4"/>
+        <text x="0" y="-38" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="24" fill="#332A45">🏙️ 神戶</text>
+        <text x="0" y="56" text-anchor="middle" font-family="Noto Sans TC" font-size="15.5" fill="#6b6280">Mosaic廣場・動物王國・香草園</text>
+      </g>
+
+      <!-- Nara -->
+      <g transform="translate(660,130)">
+        <circle r="23" fill="#4FBE96" stroke="#332A45" stroke-width="4"/>
+        <text x="0" y="-35" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="22" fill="#332A45">🦌 奈良</text>
+        <text x="0" y="48" text-anchor="middle" font-family="Noto Sans TC" font-size="15.5" fill="#6b6280">奈良公園・東大寺</text>
+      </g>
+
+      <!-- Osaka -->
+      <g transform="translate(780,240)">
+        <circle r="28" fill="#FFC93C" stroke="#332A45" stroke-width="4"/>
+        <text x="0" y="-40" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="24" fill="#332A45">🎡 大阪</text>
+        <text x="0" y="58" text-anchor="middle" font-family="Noto Sans TC" font-size="15.5" fill="#6b6280">難波・道頓堀・海遊館・CityWalk</text>
+      </g>
+      <path d="M660,130 C715,160 745,205 780,240" fill="none" stroke="#EADFC8" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+    </svg>
+    <div class="map-legend">
+      <span><i class="dot" style="background:#8E7CC3"></i>出發地</span>
+      <span><i class="dot" style="background:#3AA8DC"></i>機場</span>
+      <span><i class="dot" style="background:#FF6F5E"></i>Day1-2 神戶</span>
+      <span><i class="dot" style="background:#4FBE96"></i>Day3 奈良</span>
+      <span><i class="dot" style="background:#FFC93C"></i>Day3-6 大阪</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section id="booking">
+  <div class="section-head">
+    <div class="eyebrow">One-click booking</div>
+    <h2>一鍵訂票連結</h2>
+    <p>行程中提到的景點多可事先線上預約，建議出發前 1-2 週完成訂購，現場免排隊。</p>
+  </div>
+  <div class="link-grid">
+    <a class="link-card" href="https://www.evaair.com" target="_blank" rel="noopener">
+      <div class="emoji">✈️</div>
+      <h4>機票｜長榮航空</h4>
+      <p>高雄小港 ⇄ 關西機場，官網查詢與訂位</p>
+      <div class="go">前往訂票 →</div>
+    </a>
+    <a class="link-card" href="https://www.booking.com/searchresults.zh-tw.html?ss=Kobe" target="_blank" rel="noopener">
+      <div class="emoji">🏨</div>
+      <h4>飯店｜神戶大和 Roynet</h4>
+      <p>Day1-2 住宿，Booking.com 比價與即時訂房</p>
+      <div class="go">前往訂房 →</div>
+    </a>
+    <a class="link-card" href="https://www.booking.com/searchresults.zh-tw.html?ss=Namba+Osaka" target="_blank" rel="noopener">
+      <div class="emoji">🏨</div>
+      <h4>飯店｜大阪 IL Cuore Namba</h4>
+      <p>Day3-6 住宿，Booking.com 比價與即時訂房</p>
+      <div class="go">前往訂房 →</div>
+    </a>
+    <a class="link-card" href="https://www.klook.com/zh-TW/search/?query=神戶動物王國" target="_blank" rel="noopener">
+      <div class="emoji">🐾</div>
+      <h4>門票｜神戶動物王國</h4>
+      <p>Klook 線上購票，現場憑QR Code入場</p>
+      <div class="go">查看票券 →</div>
+    </a>
+    <a class="link-card" href="https://www.klook.com/zh-TW/search/?query=大阪海遊館" target="_blank" rel="noopener">
+      <div class="emoji">🐳</div>
+      <h4>門票｜大阪海遊館</h4>
+      <p>嚴格時段制，建議提早一週預約場次</p>
+      <div class="go">查看票券 →</div>
+    </a>
+    <a class="link-card" href="https://www.klook.com/zh-TW/search/?query=聖瑪利亞號" target="_blank" rel="noopener">
+      <div class="emoji">⛴️</div>
+      <h4>門票｜聖瑪利亞號遊船</h4>
+      <p>帆船型觀光船，含前往環球影城端接駁</p>
+      <div class="go">查看票券 →</div>
+    </a>
+    <a class="link-card" href="https://www.klook.com/zh-TW/search/?query=Abeno Harukas 300" target="_blank" rel="noopener">
+      <div class="emoji">🏢</div>
+      <h4>門票｜Harukas 300 展望台</h4>
+      <p>提早購買QR Code，16樓免排隊入場</p>
+      <div class="go">查看票券 →</div>
+    </a>
+    <a class="link-card" href="https://www.klook.com/zh-TW/search/?query=南海電鐵Rapi:t" target="_blank" rel="noopener">
+      <div class="emoji">🚆</div>
+      <h4>車票｜南海電鐵 Rapi:t</h4>
+      <p>難波直達關西機場對號特急車票</p>
+      <div class="go">查看票券 →</div>
+    </a>
+    <a class="link-card" href="https://tabelog.com/tw/" target="_blank" rel="noopener">
+      <div class="emoji">🍽️</div>
+      <h4>餐廳｜Tabelog 食記搜尋</h4>
+      <p>神戶牛排、串炸、章魚燒名店查詢與評價</p>
+      <div class="go">搜尋餐廳 →</div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+
+<!-- ================= CHECKLIST ================= -->
+<section id="checklist">
+  <div class="section-head">
+    <div class="eyebrow">Before you go</div>
+    <h2>行前準備清單</h2>
+    <p>點一點打勾，出發前把該準備的都準備好，媽媽不崩潰！</p>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 0 完成</div>
+
+  <div class="checklist-wrap" id="checklistWrap"></div>
+</section>
+
+<footer>
+  🌸 為這趟親子旅程手工打包整理，出發前記得再次確認航班與訂票時間 · 祝旅途順利！
+</footer>
+
+<script>
+
+/* ---------------- Checklist ---------------- */
+const checklist = [
+  {group:"📄 證件與金錢", items:["護照（效期6個月以上）","訂房與機票電子憑證","日圓現金","一張可海外刷卡的信用卡"]},
+  {group:"📱 手機必備 App／QR Code", items:["Klook 各景點 QR Code 截圖備份","Google 地圖離線地圖下載","翻譯 App","行動電源與充電線"]},
+  {group:"🧸 親子隨身用品", items:["暈車藥（去程飛機前先吃）","孩子的兒童版實體 ICOCA","小點心與水壺","濕紙巾／衛生紙"]},
+  {group:"🎒 行李與衣物", items:["好走的運動鞋（大量步行）","輕便雨具","換洗衣物（依天數）","託運行李秤重確認"]},
+  {group:"🦌🐙 行程專屬小物", items:["餵鹿用零錢（鹿仙貝200日圓/捆）","黑貓宅配寄件資訊先抄下","相機／自拍腳架（BE KOBE、跑跑人拍照）","舒適外套（展望台高樓層較涼）"]}
+];
+
+const wrap = document.getElementById('checklistWrap');
+let total = 0;
+
+checklist.forEach((g,gi)=>{
+  const box = document.createElement('div');
+  box.className = 'check-group';
+  const itemsHtml = g.items.map((it,ii)=>{
+    total++;
+    const id = `c-${gi}-${ii}`;
+    return `<div class="check-item" data-id="${id}">
+      <input type="checkbox" id="${id}">
+      <label for="${id}">${it}</label>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<h4>${g.group}</h4>${itemsHtml}`;
+  wrap.appendChild(box);
+});
+
+function updateProgress(){
+  const boxes = document.querySelectorAll('.check-item input[type=checkbox]');
+  let checked = 0;
+  boxes.forEach(b=>{ if(b.checked) checked++; });
+  document.getElementById('progressBar').style.width = (checked/total*100)+'%';
+  document.getElementById('progressLabel').textContent = `${checked} / ${total} 完成`;
+}
+
+wrap.addEventListener('change', (e)=>{
+  if(e.target.type==='checkbox'){
+    e.target.closest('.check-item').classList.toggle('checked', e.target.checked);
+    updateProgress();
+  }
+});
+wrap.addEventListener('click', (e)=>{
+  const row = e.target.closest('.check-item');
+  if(row && e.target.tagName!=='INPUT' && e.target.tagName!=='LABEL'){
+    const cb = row.querySelector('input');
+    cb.checked = !cb.checked;
+    cb.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+});
+updateProgress();
+</script>
+</body>
+</html>
